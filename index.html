@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comet Drift</title>
+    <meta
+      name="description"
+      content="Pilot a small ship through drifting debris, harvest unstable energy rings, and outrun fuel loss in a fast arcade run."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell" id="game-root" data-state="start">
+      <header class="hud" aria-label="Comet Drift heads-up display">
+        <div class="hud-chip">
+          <span class="hud-label">Score</span>
+          <strong id="score-value">0</strong>
+          <span class="hud-meta">/ <span id="target-value">900</span></span>
+        </div>
+        <div class="hud-chip">
+          <span class="hud-label">Fuel</span>
+          <strong id="fuel-value">100</strong>
+        </div>
+        <div class="hud-chip">
+          <span class="hud-label">Lives</span>
+          <strong id="lives-value">3</strong>
+        </div>
+        <div class="hud-chip">
+          <span class="hud-label">Time</span>
+          <strong id="timer-value">70.0</strong>
+        </div>
+      </header>
+
+      <section class="stage">
+        <canvas
+          id="game-canvas"
+          width="960"
+          height="600"
+          aria-label="Comet Drift playfield"
+        ></canvas>
+
+        <section class="overlay" id="start-screen" aria-live="polite">
+          <p class="eyebrow">Arcade Survival Run</p>
+          <h1>Comet Drift</h1>
+          <p class="lede">
+            Thread the drift lane, harvest unstable energy rings, and stay intact long enough to lock
+            <strong>900 score</strong>.
+          </p>
+          <div class="instruction-grid">
+            <article>
+              <h2>Objective</h2>
+              <p>Collect 9 rings. Each ring gives 100 score and a fuel burst.</p>
+            </article>
+            <article>
+              <h2>Threats</h2>
+              <p>Debris collisions cost one life, strip fuel, and throw your ship off line.</p>
+            </article>
+            <article>
+              <h2>Controls</h2>
+              <p>Use Arrow keys or WASD. Touch players can use the on-screen pad.</p>
+            </article>
+          </div>
+          <button class="button" id="start-button" type="button">Launch Run</button>
+          <p class="overlay-tip">Press Enter to launch.</p>
+        </section>
+
+        <section class="overlay overlay--end" id="end-screen" aria-live="polite" hidden>
+          <p class="eyebrow" id="end-kicker">Run Complete</p>
+          <h2 id="end-title">Drift Secured</h2>
+          <p class="lede" id="end-copy"></p>
+          <dl class="summary">
+            <div>
+              <dt>Final Score</dt>
+              <dd id="final-score">0</dd>
+            </div>
+            <div>
+              <dt>Rings Banked</dt>
+              <dd id="final-rings">0</dd>
+            </div>
+            <div>
+              <dt>Fuel Left</dt>
+              <dd id="final-fuel">0</dd>
+            </div>
+          </dl>
+          <button class="button" id="restart-button" type="button">Play Again</button>
+          <p class="overlay-tip">Press Enter to restart.</p>
+        </section>
+      </section>
+
+      <footer class="control-deck">
+        <div class="mission-copy">
+          <p class="mission-title">Mission Brief</p>
+          <p>
+            Rings keep the route stable and top off the tank. Fuel drains constantly, so drifting wide
+            is expensive.
+          </p>
+        </div>
+        <div class="touch-controls" aria-label="On-screen controls">
+          <button class="touch-button touch-button--up" data-control="up" type="button">Up</button>
+          <button class="touch-button touch-button--left" data-control="left" type="button">Left</button>
+          <button class="touch-button touch-button--right" data-control="right" type="button">Right</button>
+          <button class="touch-button touch-button--down" data-control="down" type="button">Down</button>
+        </div>
+      </footer>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>

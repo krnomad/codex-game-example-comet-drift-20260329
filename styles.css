@@ -1,0 +1,307 @@
+:root {
+  --bg: #070b1b;
+  --bg-deep: #03050d;
+  --panel: rgba(8, 15, 35, 0.84);
+  --panel-strong: rgba(9, 18, 44, 0.92);
+  --line: rgba(133, 177, 255, 0.22);
+  --text: #ecf6ff;
+  --muted: #8ea7c7;
+  --cyan: #6ce5ff;
+  --teal: #5bf2c7;
+  --amber: #ffd36c;
+  --danger: #ff6b87;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  color: var(--text);
+  font-family: "Trebuchet MS", "Avenir Next", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(36, 79, 162, 0.32), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(91, 242, 199, 0.18), transparent 30%),
+    linear-gradient(180deg, #0a1128 0%, var(--bg-deep) 100%);
+}
+
+.shell {
+  width: min(1080px, 100%);
+  display: grid;
+  gap: 16px;
+}
+
+.hud,
+.control-deck,
+.overlay {
+  backdrop-filter: blur(16px);
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hud-chip,
+.mission-copy,
+.touch-controls,
+.overlay {
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.hud-chip {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.hud-label,
+.hud-meta,
+.mission-title,
+.eyebrow,
+.overlay-tip,
+.summary dt {
+  color: var(--muted);
+}
+
+.hud-label,
+.hud-meta,
+.eyebrow,
+.overlay-tip,
+.mission-title {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+}
+
+.hud-chip strong {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  color: white;
+}
+
+.stage {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: linear-gradient(180deg, rgba(7, 12, 30, 0.3), rgba(2, 5, 14, 0.8));
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 18px;
+  padding: clamp(24px, 4vw, 42px);
+  background:
+    linear-gradient(135deg, rgba(4, 8, 20, 0.9), rgba(5, 13, 35, 0.78)),
+    radial-gradient(circle at top right, rgba(108, 229, 255, 0.18), transparent 30%);
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+.overlay h1,
+.overlay h2 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 4.8rem);
+  line-height: 0.95;
+}
+
+.lede {
+  max-width: 44rem;
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.18rem);
+  line-height: 1.6;
+}
+
+.instruction-grid,
+.summary {
+  display: grid;
+  gap: 14px;
+}
+
+.instruction-grid {
+  width: min(100%, 780px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.instruction-grid article,
+.summary div {
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(8, 17, 38, 0.7);
+  border: 1px solid rgba(133, 177, 255, 0.14);
+}
+
+.instruction-grid h2,
+.summary dd {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.instruction-grid p,
+.summary dt,
+.summary dd,
+.mission-copy p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.summary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 640px);
+}
+
+.summary dd {
+  color: white;
+  font-size: 1.5rem;
+}
+
+.button,
+.touch-button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  color: white;
+  font: inherit;
+  user-select: none;
+}
+
+.button {
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--cyan), var(--teal));
+  color: #02131e;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.button:hover,
+.button:focus-visible,
+.touch-button:hover,
+.touch-button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 3px;
+}
+
+.control-deck {
+  display: grid;
+  grid-template-columns: 1.4fr minmax(260px, 340px);
+  gap: 16px;
+}
+
+.mission-copy,
+.touch-controls {
+  border-radius: 20px;
+  background: var(--panel);
+}
+
+.mission-copy {
+  padding: 18px 20px;
+}
+
+.touch-controls {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 72px);
+  gap: 10px;
+  padding: 14px;
+  touch-action: none;
+}
+
+.touch-button {
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(108, 229, 255, 0.18), rgba(108, 229, 255, 0.08));
+  border: 1px solid rgba(108, 229, 255, 0.28);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.touch-button:active,
+.touch-button.is-active {
+  background: linear-gradient(180deg, rgba(91, 242, 199, 0.34), rgba(91, 242, 199, 0.16));
+}
+
+.touch-button--up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.touch-button--left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.touch-button--right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.touch-button--down {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+@media (max-width: 900px) {
+  body {
+    padding: 14px;
+  }
+
+  .hud,
+  .instruction-grid,
+  .summary,
+  .control-deck {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .instruction-grid article:last-child,
+  .summary div:last-child,
+  .mission-copy {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .hud,
+  .instruction-grid,
+  .summary,
+  .control-deck {
+    grid-template-columns: 1fr;
+  }
+
+  .overlay {
+    justify-items: stretch;
+  }
+
+  .touch-controls {
+    grid-template-rows: repeat(2, 64px);
+  }
+}
